@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management system &📚</title>
+    <style>
+        .my_label{
+            color: red;
+            display:block;
+            font-size: 20px;
+
+        }
+        .my_secondary_label{
+            color: rgb(36, 43, 182);
+            display:block;
+            font-size: 20px;
+
+        }
+    </style>
+</head>
+<body>
+    
+    <h1> welcome to our library management system</h1>
+    <form method="POST" action="/save">
+        {% csrf_token %}
+        <table >
+            <thead>
+                <tr>
+                    <th>Field Name</th>
+                    <th>Field Value</th>
+                </tr>
+    
+            </thead>
+            <tbody>
+                <tr>
+                    <td><label class="my_label"> Student Name:</label></td>
+                    <td ><input type="text" id="name" name="student_name" required></td>
+                </tr>
+                <tr>
+                    <td><label class="my_secondary_label"> Student Age:</label></td>
+                    <td><input type="text" id="name" name="student_age" required></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><button type="submit"style="background:green;display:block;margin-top:15px;margin-bottom:15px;width:100%;color:white;">Save</button></td>
+                    
+                </tr>   
+            </tbody>
+        </table>
+        
+        
+        
+        
+        
+
+    </form>
+    <a href="/shop">Shopping</a>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+{% extends "index.html" %}
+{% load static %}
+
+{% block main_content %}
+
+<div class="container-flex text-center justify-content-center align-items-center" style="background-color:rgb(232, 219, 227); padding-top:10px; padding-bottom:20px;margin-top:10px;vertical-align:middle;">
+    
+    <div class="row text-center justify-content-center align-items-center">
+        
+        <div class="col-md-8">
+            <div class="row">
+            <nav class="navbar bg-body-light" style="padding-top: 20px;padding-bottom:20px">
+                <div class="container-fluid justify-content-center align-items-center">
+                    <form class="d-flex" role="search" action="" method="POST">
+                        {% csrf_token %}
+                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="query" value="{{ query }}">
+                        <button class="btn btn-outline-primary" type="submit">Search</button>
+                    </form>
+                </div>
+            </nav>
+            </div>
+            <div class="row" style="margin-top: 20px;">
+                <p>{{ booksreturned_count }} books available.</p>
+            </div>
+            <div class="row" style="margin-top: 20px;">
+                <div class="container" style="overflow-y: auto;height: 400px;">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <td>Reader ID</td>
+                                <td>Name</td>
+                                <td>Contact</td>
+                                <td>Return</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for book in booksreturned %}
+                                <tr>
+                                    <td>{{ book.reader_id }}</td>
+                                    <td>{{ book.name }}</td>
+                                    <td>{{ book.contact }}</td>
+                                    <td><button class="btn btn-success">Return</button></td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4">No books available for return.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+{% extends "index.html" %}
+{% load static %}
+
+
+{% block main_content %}
+<main role="main">
+<div class="jumbotron">
+    <div class="container d-flex align-items-center">
+        <img src="{% static '/logobig.jpg' %} " class="rounded float -start" height="200" style="margin-right: 10px;">
+        <div>
+        <h1 class="display-4">Welcome Students</h1>
+        <p >Explore a world of knowledge, discover amazing books, and fuel your learning journey.</p>
+        <p><a role="button" href="/books" class="btn btn-warning btn-lg" >Select your Books</a></p>
+        </div>
+    </div>
+    <!--jumbotron is end-->
+</div>
+<div class="container">
+    <div class="row">
+      <div class="col">
+        <h2> Why reading is important?</h2>
+        <p>Reading expands knowledge, improves focus, and enhances creativity. It strengthens memory, boosts communication skills, and reduces stress. A good book can inspire lifelong learning and personal growth. 📚✨</p>
+      </div>
+      <div class="col">
+        <h2>Key Benefits</h2>
+        <ul>
+            <li>Enhances knowledge and vocabulary</li>
+            <li>Improves focus, memory, and critical thinking</li>
+            <li>Reduces stress and fosters creativity</li>
+        </ul>
+        </div>
+      <div class="col">
+        <h2>How to knowledge gain ?</h2>
+        <p>Reading broadens knowledge by exposing you to new ideas, facts, and perspectives. It helps you learn from experts, historical events, and different cultures. Through books, articles, and research, reading continuously enhances your understanding of the world. 📚✨</p>
+      </div>
+      <div class="col">
+        <h2>Thought for the Day...!</h2>
+        <p>"Books are a uniquely portable magic." — Stephen King
+
+            This quote reminds us of the power of books to transport us to different worlds, offer new perspectives, and spark creativity, all while being available at our fingertips in the library.</p>
+
+      </div>
+    </div>
+    <hr>
+  </div>
+</main>
+  <footer class="container">
+    <p>&copy; 2025 Book Heaven . All rights reserved.</p>
+    
+  </footer>
+
+{% endblock %}
